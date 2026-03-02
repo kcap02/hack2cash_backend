@@ -6,7 +6,7 @@ from pathlib import Path
 class Settings(BaseSettings):
     # --- Database Configuration ---
     DB_HOST: str = "localhost"
-    DB_PORT: int = 5433
+    DB_PORT: int = 5432
     DB_NAME: str
     DB_USER: str
     DB_PASSWORD: SecretStr
