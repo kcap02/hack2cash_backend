@@ -19,6 +19,9 @@ config = context.config
 # Charger l'URL de la base de données depuis les variables d'environnement
 database_url = os.getenv("DATABASE_URL")
 if database_url:
+    # Railway utilise souvent 'postgres://', mais SQLAlchemy requiert 'postgresql://'
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
     config.set_main_option("sqlalchemy.url", database_url)
 
 # Interpret the config file for Python logging.
